@@ -12,15 +12,18 @@ async fn main(_spawner: Spawner) {
     let p = embassy_stm32::init(Default::default());
     info!("Hello World!");
 
-    let mut led = Output::new(p.PC13, Level::High, Speed::Low);
+    let mut led = Output::new(p.PA5, Level::High, Speed::Low);
 
+    let mut counter: u32 = 0;
     loop {
-        info!("high");
+        trace!("{}, high", counter);
         led.set_high();
-        Timer::after_millis(300).await;
+        Timer::after_millis(100).await;
+        counter += 1;
 
-        info!("low");
+        trace!("{}, low", counter);
         led.set_low();
-        Timer::after_millis(300).await;
+        Timer::after_millis(100).await;
+        counter += 1;
     }
 }
